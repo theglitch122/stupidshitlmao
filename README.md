@@ -1,2 +1,3 @@
 # stupidshitlmao
-suckme
+
+this is a mock up website for opticraft, no vibecoding
