@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>OptiCraft</title>   
+        <!--this shit below is for css style stuff-->
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <!--you couldnt fucking tell me what this did lmao-->
+    <div class="container" style="position: fixed; inset: 0; z-index: -1;">
+        <div id="bg-scale" style="transform-origin: 0 0;">
+            <div class="sliding-background" id="bg"></div>
+        </div>
+    </div>
+
+    <img src="https://files.catbox.moe/pqv40k.png" width="750" height="150" alt="OptiCraft" style="display: block; margin: 60px auto 80px;">
+
+    <a href="portlist.html">
+    <button onclick="doSomething()" style="display: block; margin: 0 auto; width: 400px; padding: 12px; background-color: #8B8B8B; color: #fff; font-family: Minecraft; font-size: 20px;">Play</button>    
+    </a>
+    
+    <a href="https://discord.gg/ebHWhs6qXu">
+    <button style="display: block; margin: 0 auto; width: 400px; padding: 12px; background-color: #8B8B8B; color: #fff; font-family: Minecraft; font-size: 20px;">Discord</button>
+    </a>
+ 
+
+    <script>
+        var click = new Audio('minecraft_click.mp3');
+
+        // this makes the button work :thumbs up:
+        function doSomething(){
+            click.currentTime = 0;
+            click.play();
+        }
+
+        // scales the background to fill the screen without stretching it
+        var bgImage = new Image();
+        function fitBackground(){
+            var scale = Math.max(1, window.innerHeight / bgImage.naturalHeight);
+            document.getElementById("bg").style.height = bgImage.naturalHeight + "px";
+            document.getElementById("bg-scale").style.transform = "scale(" + scale + ")";
+        }
+        bgImage.onload = fitBackground;
+        window.onresize = function(){ if (bgImage.naturalHeight) fitBackground(); };
+        bgImage.src = "bg.png";
+        document.addEventListener("click", function(){
+            var music = document.getElementById("bg-music");
+            music.volume = 0.4;
+            music.play();
+        }, { once: true });
+    </script>
+
+<!--
+Source - https://stackoverflow.com/a/70911600
+Posted by Himanshu kumar
+Retrieved 2026-12-22, License - CC BY-SA 4.0
+-->
+
+<audio id="bg-music" src="stal.mp3" loop autoplay></audio>
+</body>
+</html>
