@@ -1,0 +1,43 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>OptiCraft</title>
+                <!--this shit below is for css style stuff-->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+            <!--you couldnt fucking tell me what this did lmao-->
+    <div class="container" style="position: fixed; inset: 0; z-index: -1;">
+        <div id="bg-scale" style="transform-origin: 0 0;">
+            <div class="sliding-background" id="bg"></div>
+        </div>
+    </div>
+    <img src="https://files.catbox.moe/pqv40k.png" width="750" height="150" alt="OptiCraft" style="display: block; margin: 60px auto 80px;">
+
+    <p style="font-family: Minecraft; color: white; ;">Credits to Mojang / Microsoft for creating MINECRAFT.</p>
+    <p style="font-family: Minecraft; color: white;">Thank you Optijeugos for making OptiCraft, and thank YOU for viewing this.</p>
+
+    <a href="index.html">
+    <button onclick="doSomething()" style="display: block; margin: 0 auto; width: 400px; padding: 12px; background-color: #8B8B8B; color: #fff; font-family: Minecraft; font-size: 20px;">Back</button>    
+    </a>
+
+    </body>
+    <script>
+               // scales the background to fill the screen without stretching it
+        var bgImage = new Image();
+        function fitBackground(){
+            var scale = Math.max(1, window.innerHeight / bgImage.naturalHeight);
+            document.getElementById("bg").style.height = bgImage.naturalHeight + "px";
+            document.getElementById("bg-scale").style.transform = "scale(" + scale + ")";
+        }
+        bgImage.onload = fitBackground;
+        window.onresize = function(){ if (bgImage.naturalHeight) fitBackground(); };
+        bgImage.src = "bg.png";
+                document.addEventListener("click", function(){
+            var music = document.getElementById("bg-music");
+            music.volume = 0.4;
+            music.play();
+        }, { once: true });
+    </script>
+    <audio id="bg-music" src="stal.mp3" loop autoplay></audio>
+</html>
